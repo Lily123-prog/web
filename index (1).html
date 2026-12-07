@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>从容小语｜社交不紧张</title>
+  <style>
+    :root {
+      --bg: #fbf3ec; --card: #fffdfa;
+      --primary: #e8917a; --primary-dark: #cf6f57; --primary-light: #fbe7dd;
+      --peach: #f6c9a8; --rose: #f3b8b0; --mint: #bfe0cf; --cream: #fff6ec;
+      --text: #4a3b33; --text-soft: #8d786d; --border: #f3e2d6;
+      --shadow: 0 12px 30px rgba(207,111,87,.14); --shadow-soft: 0 6px 18px rgba(207,111,87,.10);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 8% 4%, #fde2d3 0, transparent 32%),
+        radial-gradient(circle at 95% 12%, #fbeadb 0, transparent 30%),
+        radial-gradient(circle at 30% 100%, #fdeee0 0, transparent 38%), var(--bg);
+      background-attachment: fixed; color: var(--text); min-height: 100vh; line-height: 1.7;
+    }
+    .container { max-width: 920px; margin: 0 auto; padding: 30px 20px 64px; }
+
+    header {
+      position: relative; text-align: center; margin-bottom: 26px; padding: 34px 24px 28px;
+      border-radius: 26px; background: linear-gradient(135deg,#fbd9c8 0%,#fdeedd 55%,#fbe3dc 100%);
+      box-shadow: var(--shadow-soft); overflow: hidden;
+    }
+    header::before, header::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.45); }
+    header::before { width:90px; height:90px; top:-30px; left:-24px; }
+    header::after { width:60px; height:60px; bottom:-22px; right:-16px; }
+    header .badge { position:relative; display:inline-block; background:rgba(255,255,255,.7); color:var(--primary-dark); font-size:13px; padding:5px 16px; border-radius:999px; margin-bottom:14px; letter-spacing:1px; }
+    header h1 { position:relative; font-size:clamp(26px,5vw,36px); margin-bottom:10px; }
+    header p { position:relative; color:var(--text-soft); font-size:15px; }
+
+    .card {
+      position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow-soft); padding: 24px; margin-bottom: 22px; transition: box-shadow .25s ease, transform .25s ease; overflow: hidden;
+    }
+    .card::before { content:""; position:absolute; left:0; top:0; width:5px; height:100%; background:linear-gradient(180deg,var(--peach),var(--rose)); }
+    .card:hover { box-shadow: var(--shadow); }
+    .card-title { font-size:17px; font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .card-title .dot { width:10px; height:10px; border-radius:50%; background:var(--primary); display:inline-block; box-shadow:0 0 0 4px var(--primary-light); }
+    .card-title .hint { margin-left:auto; font-size:12px; font-weight:400; color:var(--text-soft); }
+
+    .row-actions { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    .mini-btn {
+      border:1.5px solid var(--border); background:#fff; color:var(--primary-dark); border-radius:12px;
+      padding:8px 14px; font-size:13px; cursor:pointer; font-family:inherit; transition:background .2s,border-color .2s;
+    }
+    .mini-btn:hover { background:var(--primary-light); border-color:var(--primary); }
+    .mini-btn.ghost { color:var(--text-soft); }
+
+    .op-set { display:flex; gap:4px; flex-wrap:wrap; }
+    .op-btn {
+      border:none; background:rgba(255,255,255,.75); cursor:pointer; font-size:12px;
+      padding:3px 7px; border-radius:8px; line-height:1.4; font-family:inherit; color:var(--text-soft);
+    }
+    .op-btn:hover { background:#fff; color:var(--primary-dark); }
+    .op-btn:disabled { opacity:.35; cursor:default; }
+
+    /* 人设卡片 */
+    .persona-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .persona-card {
+      position:relative; border:1.5px solid var(--border); border-radius:16px; padding:14px; cursor:pointer;
+      background:var(--cream); transition:border-color .2s,background .2s,box-shadow .2s,transform .15s;
+    }
+    .persona-card:hover { transform:translateY(-2px); }
+    .persona-card.active { border-color:var(--primary); background:linear-gradient(135deg,var(--primary-light),#fdeee2); box-shadow:0 0 0 4px rgba(232,145,122,.13); }
+    .persona-card .p-name { font-weight:600; font-size:14px; }
+    .persona-card .p-desc { font-size:11px; color:var(--text-soft); margin:3px 0 8px; }
+    .persona-card .p-tags { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px; }
+    .persona-card .p-tags span { font-size:10px; background:#fff; border:1px solid var(--border); border-radius:999px; padding:1px 8px; color:var(--text-soft); }
+    .persona-card .p-op { display:flex; gap:4px; flex-wrap:wrap; }
+
+    /* 折叠收纳区 */
+    .fold-wrap { margin-top:16px; border-top:1px dashed var(--border); padding-top:14px; }
+    .fold-group { margin-bottom:12px; }
+    .fold-group:last-child { margin-bottom:0; }
+    .fold-label { font-size:12px; font-weight:600; color:var(--text-soft); margin-bottom:8px; }
+    .fold-list { display:flex; flex-direction:column; gap:8px; }
+    .fold-item { display:flex; align-items:center; gap:10px; border:1px dashed var(--border); border-radius:14px; padding:10px 14px; background:#fff; }
+    .fold-item .f-title { flex:1; font-size:14px; }
+    .fold-item .f-title small { color:var(--text-soft); margin-left:6px; }
+
+    /* 场景库 */
+    .cat-group { margin-bottom:18px; }
+    .cat-group:last-child { margin-bottom:0; }
+    .cat-label { font-size:13px; font-weight:600; color:var(--primary-dark); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+    .preset-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .preset {
+      position:relative; border:1.5px solid var(--border); border-radius:16px; padding:14px; background:var(--cream);
+      cursor:pointer; text-align:left; font-family:inherit; transition:border-color .2s,background .2s,box-shadow .2s,transform .15s;
+    }
+    .preset:hover { transform:translateY(-2px); box-shadow:var(--shadow-soft); }
+    .preset.active { border-color:var(--primary); background:linear-gradient(135deg,var(--primary-light),#fdeee2); box-shadow:0 0 0 4px rgba(232,145,122,.13); }
+    .preset .p-emoji { font-size:22px; }
+    .preset .p-title { font-weight:600; font-size:14px; margin:6px 0 3px; }
+    .preset .p-desc { font-size:12px; color:var(--text-soft); }
+    .preset .p-op { display:flex; gap:4px; flex-wrap:wrap; margin-top:8px; }
+
+    textarea, input[type=text] {
+      width:100%; border:1.5px solid var(--border); border-radius:16px; padding:14px 16px;
+      font-size:15px; font-family:inherit; color:var(--text); background:var(--cream); outline:none;
+      transition:border-color .2s,box-shadow .2s,background .2s;
+    }
+    textarea { min-height:80px; resize:vertical; }
+    textarea:focus, input[type=text]:focus { border-color:var(--primary); background:#fff; box-shadow:0 0 0 4px rgba(232,145,122,.15); }
+    .custom-label { font-size:13px; color:var(--text-soft); margin:14px 0 8px; }
+
+    /* 风格多选 */
+    .style-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .style-option { position:relative; border:1.5px solid var(--border); border-radius:16px; padding:14px 12px; cursor:pointer; text-align:center; background:var(--cream); transition:border-color .2s,background .2s,box-shadow .2s,transform .15s; }
+    .style-option:hover { transform:translateY(-2px); }
+    .style-option input { position:absolute; opacity:0; pointer-events:none; }
+    .style-option .icon { font-size:22px; margin-bottom:4px; }
+    .style-option .name { font-weight:600; font-size:14px; }
+    .style-option .desc { font-size:11px; color:var(--text-soft); margin-top:3px; }
+    .style-option:has(input:checked) { border-color:var(--primary); background:linear-gradient(135deg,var(--primary-light),#fdeee2); box-shadow:0 0 0 4px rgba(232,145,122,.13); }
+    .style-option:has(input:checked)::after { content:"✓"; position:absolute; top:8px; right:10px; width:18px; height:18px; border-radius:50%; background:var(--primary); color:#fff; font-size:12px; line-height:18px; }
+    .style-option .p-op { justify-content:center; margin-top:6px; }
+
+    .actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .btn { border:none; border-radius:16px; padding:13px 22px; font-size:15px; font-weight:600; cursor:pointer; transition:transform .15s,box-shadow .2s,background .2s; font-family:inherit; }
+    .btn-primary { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; flex:1; min-width:150px; box-shadow:0 8px 18px rgba(207,111,87,.32); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(207,111,87,.38); }
+    .btn-ghost { background:#fff; color:var(--text-soft); border:1.5px solid var(--border); }
+    .btn-ghost:hover { border-color:var(--primary); color:var(--primary-dark); }
+    .btn-mint { background:#fff; color:#4f8a6e; border:1.5px solid var(--mint); }
+    .btn-mint:hover { background:#eef6f1; }
+
+    .result-empty { text-align:center; color:var(--text-soft); padding:42px 16px; }
+    .result-empty .big { font-size:42px; margin-bottom:10px; }
+    .reply-list { display:flex; flex-direction:column; gap:16px; }
+    .reply-card { border:1.5px solid var(--border); border-radius:18px; padding:18px; background:linear-gradient(180deg,#fffdf9,var(--cream)); animation:fadeIn .35s ease; transition:box-shadow .2s ease,transform .2s ease; }
+    .reply-card:hover { box-shadow:var(--shadow-soft); transform:translateY(-2px); }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+    .reply-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; gap:10px; flex-wrap:wrap; }
+    .reply-label { font-weight:600; font-size:14px; color:var(--primary-dark); display:flex; align-items:center; gap:6px; }
+    .reply-tags { display:flex; gap:6px; flex-wrap:wrap; }
+    .reply-tag { font-size:12px; color:var(--primary-dark); background:var(--primary-light); border-radius:999px; padding:3px 12px; }
+    .reply-ops { display:flex; gap:8px; }
+    .reply-text { font-size:15px; color:var(--text); white-space:pre-wrap; word-break:break-word; margin-bottom:14px; }
+    .risk { background:#fff8f1; border:1px dashed var(--peach); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+    .risk-row { font-size:13px; display:flex; gap:8px; }
+    .risk-row .r-label { flex:0 0 74px; font-weight:600; color:var(--primary-dark); }
+    .risk-row .r-text { color:var(--text); }
+
+    .copy-btn, .fav-btn { border:1.5px solid var(--primary); background:#fff; color:var(--primary-dark); border-radius:12px; padding:8px 14px; font-size:13px; cursor:pointer; transition:background .2s,color .2s,transform .15s; font-family:inherit; }
+    .fav-btn { border-color:var(--peach); color:#c98a4b; }
+    .copy-btn:hover { background:var(--primary-light); }
+    .fav-btn:hover { background:#fff3e6; }
+    .copy-btn:active, .fav-btn:active { transform:scale(.96); }
+    .copy-btn.copied { background:var(--primary); color:#fff; border-color:var(--primary); }
+    .fav-btn.on { background:#f6c9a8; color:#fff; border-color:var(--peach); }
+
+    .fav-item { border:1.5px solid var(--border); border-radius:16px; padding:16px; background:var(--cream); margin-bottom:12px; }
+    .fav-meta { font-size:12px; color:var(--text-soft); margin-bottom:8px; display:flex; gap:8px; flex-wrap:wrap; }
+    .fav-text { font-size:15px; margin-bottom:12px; white-space:pre-wrap; word-break:break-word; }
+    .fav-ops { display:flex; gap:8px; }
+
+    #practiceCard { display:none; }
+    #practiceCard.show { display:block; }
+    .dialogue { display:flex; flex-direction:column; gap:14px; margin-bottom:16px; }
+    .bubble { max-width:78%; padding:12px 15px; border-radius:16px; font-size:15px; animation:fadeIn .3s ease; }
+    .bubble.bot { align-self:flex-start; background:#fff; border:1px solid var(--border); border-bottom-left-radius:6px; }
+    .bubble.me { align-self:flex-end; background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; border-bottom-right-radius:6px; }
+    .bubble .who { font-size:11px; opacity:.7; margin-bottom:3px; }
+    .options { display:flex; flex-direction:column; gap:10px; }
+    .opt-btn { border:1.5px solid var(--border); background:var(--cream); border-radius:14px; padding:12px 14px; font-size:14px; text-align:left; cursor:pointer; font-family:inherit; color:var(--text); transition:border-color .2s,background .2s,transform .15s; }
+    .opt-btn:hover { border-color:var(--primary); background:var(--primary-light); }
+    .opt-btn:disabled { opacity:.5; cursor:default; }
+    .practice-finish { text-align:center; color:var(--text-soft); padding:18px 0; }
+    .practice-finish .big { font-size:34px; margin-bottom:8px; }
+
+    .modal-overlay { position:fixed; inset:0; background:rgba(74,59,51,.35); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; }
+    .modal-overlay.show { display:flex; }
+    .modal { background:var(--card); border-radius:22px; width:100%; max-width:460px; padding:26px; box-shadow:var(--shadow); animation:fadeIn .25s ease; }
+    .modal h3 { font-size:18px; margin-bottom:18px; }
+    .field { margin-bottom:16px; }
+    .field label { display:block; font-size:13px; color:var(--text-soft); margin-bottom:6px; }
+    .modal .style-grid { grid-template-columns:repeat(2,1fr); }
+    .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:20px; }
+
+    .toast { position:fixed; top:24px; left:50%; transform:translateX(-50%); background:var(--text); color:#fff; padding:10px 18px; border-radius:12px; font-size:13px; z-index:60; opacity:0; pointer-events:none; transition:opacity .25s; }
+    .toast.show { opacity:.95; }
+    .tip { margin-top:16px; font-size:13px; color:var(--text-soft); text-align:center; }
+
+    @media (max-width:760px) {
+      .persona-grid, .style-grid { grid-template-columns:repeat(2,1fr); }
+      .preset-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:600px) {
+      .container { padding:20px 14px 40px; }
+      .card { padding:18px; }
+      .actions { flex-direction:column; }
+      .btn { width:100%; }
+      .bubble { max-width:92%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">从容小语｜社交不紧张</span>
+      <h1>从容小语</h1>
+      <p>专属人设 + 自定义场景，勾选风格生成自然回复，带风险提醒、收藏与对话彩排，打开即用、无需登录。</p>
+    </header>
+
+    <!-- 人设 -->
+    <section class="card">
+      <div class="card-title">
+        <span class="dot"></span>我的说话人设
+        <span class="hint">可新建 / 编辑 / 删除 / 排序 / 隐藏，设置保存在本机</span>
+      </div>
+      <div class="row-actions">
+        <button class="mini-btn" id="newPersonaBtn">＋ 新建人设</button>
+        <button class="mini-btn ghost" id="editPersonaBtn">✏️ 编辑当前人设</button>
+        <button class="mini-btn ghost" id="delPersonaBtn">🗑 删除当前人设</button>
+      </div>
+      <div id="storageNote" class="tip" style="margin-top:2px;text-align:left;display:none;"></div>
+      <div class="persona-grid" id="personaList"></div>
+      <div class="fold-wrap" id="hiddenPersonaWrap" style="display:none;"></div>
+    </section>
+
+    <!-- 自由输入模式 -->
+    <section class="card" id="freeCard">
+      <div class="card-title">
+        <span class="dot"></span>✍️ 自由输入模式
+        <span class="hint">不选预设场景也行，直接描述你想说的话和当下处境</span>
+      </div>
+      <textarea id="freeInput" placeholder="例如：想在群里婉拒这次聚餐；或者想跟同学请教题目，又怕打扰对方……&#10;生成时会自动套用你已选好的人设、说话风格和排序设置。" style="min-height:96px;"></textarea>
+      <div class="tip" style="margin-top:10px;text-align:left;">也可以继续在下面的场景库里点选预设；两种方式互斥生效：填了这里就按你的描述来，点了预设就按场景来。</div>
+    </section>
+
+    <!-- 场景库 -->
+    <section class="card">
+      <div class="card-title">
+        <span class="dot"></span>社交场景库
+        <span class="hint">点开即用，可排序、隐藏，隐藏项收纳在下方分组</span>
+      </div>
+      <div class="row-actions">
+        <button class="mini-btn" id="newScenarioBtn">＋ 新增场景</button>
+      </div>
+      <div id="visibleScenarios"></div>
+      <div class="fold-wrap" id="hiddenScenarioWrap" style="display:none;"></div>
+    </section>
+
+    <!-- 风格 -->
+    <section class="card">
+      <div class="card-title">
+        <span class="dot"></span>勾选回复风格（可多选组合，可上下排序）
+        <span class="hint" id="styleCount">已选 0 种</span>
+      </div>
+      <div class="style-grid" id="styleGrid"></div>
+    </section>
+
+    <!-- 操作 -->
+    <section class="card">
+      <div class="actions">
+        <button class="btn btn-primary" id="generateBtn">✨ 生成话术</button>
+        <button class="btn btn-mint" id="practiceBtn">🎭 进入练习模式</button>
+        <button class="btn btn-ghost" id="resetBtn">🔄 重置</button>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section class="card">
+      <div class="card-title">
+        <span class="dot"></span>话术结果与风险提醒
+        <span class="hint">每条含预期效果、避雷点与说错后的补救话术</span>
+      </div>
+      <div id="resultArea">
+        <div class="result-empty"><div class="big">💬</div><div>选择人设与场景后点击「生成话术」，这里会出现回复与风险提醒。</div></div>
+      </div>
+    </section>
+
+    <!-- 收藏 -->
+    <section class="card">
+      <div class="card-title">
+        <span class="dot"></span>⭐ 我的收藏话术
+        <span class="hint">收藏保存在本机，方便随时复制使用</span>
+      </div>
+      <div id="favArea">
+        <div class="result-empty"><div class="big">📌</div><div>还没有收藏，点击话术卡片上的星星即可收藏。</div></div>
+      </div>
+    </section>
+
+    <!-- 练习 -->
+    <section class="card" id="practiceCard">
+      <div class="card-title">
+        <span class="dot"></span>🎭 对话练习模式
+        <span class="hint">模拟对方接话，选一个回复，连贯彩排</span>
+      </div>
+      <div class="dialogue" id="dialogue"></div>
+      <div class="options" id="practiceOptions"></div>
+      <div class="practice-finish" id="practiceFinish" style="display:none;">
+        <div class="big">🎉</div>
+        <div>本轮练习结束，你可以重新开始，或回到上面查看话术。</div>
+      </div>
+      <div class="actions" style="margin-top:14px;">
+        <button class="btn btn-ghost" id="practiceRestart">🔁 重新练习</button>
+      </div>
+    </section>
+
+    <div class="tip">提示：话术参考当下常用、口语化的社交表达打磨；页面在本机运行，不联网、不登录、不绑定账号，可按现场气氛再微调。</div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalBox"></div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==================== 基础数据 ==================== */
+    const STYLE_DEFS = [
+      { key:"gentle",  icon:"🍃", name:"委婉",     desc:"温和留余地" },
+      { key:"warm",    icon:"🌷", name:"温和",     desc:"亲切好说话" },
+      { key:"direct",  icon:"⚡", name:"直爽",     desc:"干脆不绕弯" },
+      { key:"humor",   icon:"😄", name:"幽默",     desc:"轻松化解尴尬" },
+      { key:"brief",   icon:"✂️", name:"简短客气", desc:"一句带过" },
+      { key:"polite",  icon:"🙏", name:"客套礼貌", desc:"周全得体" },
+      { key:"playful", icon:"🫧", name:"俏皮",     desc:"活泼有点皮" },
+      { key:"open",    icon:"🤝", name:"主动大方", desc:"坦荡直接" }
+    ];
+    const STYLE_MAP = Object.fromEntries(STYLE_DEFS.map(s=>[s.key,s]));
+
+    const DEFAULT_PERSONAS = [
+      { id:"p_intro",  name:"腼腆内向",   desc:"话少收敛，句子简短客气", styles:["gentle","brief"] },
+      { id:"p_polite", name:"温和客气",   desc:"照顾对方感受，留有余地", styles:["gentle","warm","polite"] },
+      { id:"p_direct", name:"干脆直爽",   desc:"表达干脆，少铺垫不绕弯", styles:["direct","brief","open"] },
+      { id:"p_humor",  name:"轻度幽默",   desc:"轻松带点俏皮，缓和气氛", styles:["humor","playful","warm"] },
+      { id:"p_slow",   name:"简短慢热",   desc:"回应慢半拍，话不多但真诚", styles:["brief","gentle","warm"] },
+      { id:"p_distant",name:"礼貌疏远",   desc:"客气周全，保持一点距离", styles:["polite","gentle","brief"] },
+      { id:"p_open",   name:"主动大方",   desc:"坦荡直接，愿意先开口", styles:["open","direct","warm"] },
+      { id:"p_playful",name:"俏皮活泼",   desc:"轻松活泼，带点小玩笑", styles:["playful","humor","open"] },
+      { id:"p_softfirm",name:"温柔坚定",  desc:"态度温和，立场不含糊", styles:["gentle","warm","direct"] },
+      { id:"p_relax",  name:"佛系随和",   desc:"不较劲，怎么都行好说话", styles:["warm","brief","playful"] }
+    ];
+
+    const BUILTIN_PRESETS = [
+      { id:"coworker", cat:"对方身份", emoji:"👥", title:"同事 / 同学协作", counterpart:"同事或同学",
+        desc:"对齐分工、商量任务进度",
+        line:{
+          gentle:"这个任务我大概是这么想的，有考虑不周的地方咱们随时对齐，你看节奏 OK 吗？",
+          warm:"哈喽，这块我想跟你对一下，我先说说想法，也听听你的意见，咱们配合着来。",
+          direct:"这事我思路挺明确的，就按这个推进，有问题当场提，咱们尽快定下来。",
+          humor:"搭子你好，我方进度已就位，对一下思路，争取别让 deadline 追着跑～",
+          brief:"我这边想法是这样，你看行不行？",
+          polite:"你好，关于这项协作我梳理了下思路，考虑不周的地方，还请多提意见。",
+          playful:"家人们，我方想法已打包送达，不合心意咱们再改～",
+          open:"我直接说下安排，你有不同意见当场讲，咱们把配合节奏定好。" },
+        risk:{ effect:"先对齐思路再分工，能减少后期返工，对方也会觉得你靠谱。", avoid:"别一上来就否定对方方案，也别把自己的安排说得不容商量。", fallback:"刚那句要是显得硬了，可以补一句：我也是初步想法，咱们再商量。" },
+        practice:{ opener:"你好，这次小组任务你打算怎么分工呀？", rounds:[
+          { bot:"行，那你先说说你的想法？", options:["我先说说思路，咱们对一下。","我这边想法是这样，你看行不行？","这事我思路比较明确，按这个推进。"], reply:"好，那咱们就按这个来，有问题随时沟通。" },
+          { bot:"对了，时间节点你这边能跟上吗？", options:["没问题，我这块按时交。","我尽量赶，卡住了提前说。","时间有点紧，咱们看看能不能调一下。"], reply:"那就这么定了，辛苦啦。" } ] } },
+      { id:"relative", cat:"对方身份", emoji:"🏮", title:"亲戚长辈寒暄", counterpart:"叔叔阿姨 / 长辈",
+        desc:"过节串门、被问近况",
+        line:{
+          gentle:"阿姨/叔叔好，最近身体还好吧？我这边都挺好的，就是平时忙了点，您多注意休息。",
+          warm:"伯伯好呀，好久没见您了，看您精神挺好的，我学习/工作上都顺利，您别惦记。",
+          direct:"叔/姨好，我挺好的，您呢？有要嘱咐的您直说，我听着。",
+          humor:"长辈好！我一切安好，体重和绩点都在努力维持，您放心～",
+          brief:"阿姨好，我挺好的，您身体还好吧？",
+          polite:"舅舅/舅妈您好，许久未见，一向可好？我这边各项都顺利，望您多多保重身体。",
+          playful:"姑姑好呀！我过得不错，就是又想您做的菜了，下次回家蹭饭～",
+          open:"长辈好，最近怎么样？我这边情况挺好，有建议您尽管说。" },
+        risk:{ effect:"先问候对方、再报平安，长辈听着舒服，话题也容易接下去。", avoid:"别抱怨学业工作辛苦，别主动聊收入、恋爱等容易被追问的话题。", fallback:"被追问隐私时可以笑着挡回去：这个我还在规划，有消息第一时间告诉您～" },
+        practice:{ opener:"回来了？最近学习/工作怎么样啊？", rounds:[
+          { bot:"一个月生活费够不够花啊？", options:["够的阿姨，我安排得过来。","还行，偶尔紧张一点，我自己注意。","您放心，钱的事我心里有数。"], reply:"那就好，照顾好自己。" },
+          { bot:"有没有对象啊？", options:["还没呢，现在先忙正事。","这事不急，随缘哈。","我先把自己过好，其他慢慢来。"], reply:"行行，你自己心里有数就好。" } ] } },
+      { id:"blinddate", cat:"对方身份", emoji:"🌹", title:"相亲初见", counterpart:"相亲对象",
+        desc:"第一次见面破冰聊天",
+        line:{
+          gentle:"你好，很高兴认识你。我有点慢热，聊得拘谨你别介意，咱们随便坐坐聊聊就好。",
+          warm:"嗨，你好呀，路上还顺利吗？我也是被家里喊来的，咱们轻松点，就当认识个朋友。",
+          direct:"你好，我直说了，我是抱着认真了解的目的来的，咱们互相聊聊看合不合适。",
+          humor:"你好你好，我是被我妈推进来的，先自我介绍下：人不有趣，但很真诚，多多指教～",
+          brief:"你好，很高兴认识你，咱们随便聊聊？",
+          polite:"你好，初次见面，希望不会让你觉得尴尬，咱们可以从兴趣爱好聊起。",
+          playful:"哈喽，今天天气不错，出来透口气顺便认识个人，咱俩谁也别紧张哈～",
+          open:"你好，我比较直接，想了解下你的日常和想法，你也可以随便问我。" },
+        risk:{ effect:"先放低预期、轻松开场，能缓解双方紧张，避免查户口式提问。", avoid:"别一上来问收入、房子、婚期，也别吐槽上一段感情。", fallback:"聊僵了可以转场：要不咱们换个话题，说说平时周末都干嘛？" },
+        practice:{ opener:"你好，不好意思来晚了，路上有点堵。", rounds:[
+          { bot:"没事，你平时周末一般都干嘛？", options:["我喜欢看看书、出去走走，比较宅一点。","周末要么自习要么跟朋友聚聚，动静结合。","我兴趣挺杂的，你呢？"], reply:"挺好的，我也喜欢出门转转。" },
+          { bot:"你对另一半有什么要求吗？", options:["没什么硬标准，聊得来、舒服最重要。","我比较看重性格和相处感觉，其他慢慢看。","我也说不太清，先认识了解再说。"], reply:"嗯，相处确实比条件重要。" } ] } },
+      { id:"stranger", cat:"对方身份", emoji:"🚶", title:"陌生人搭话", counterpart:"陌生人",
+        desc:"问路、打听事情",
+        line:{
+          gentle:"你好，打扰一下，想问下这个教室/车站怎么走？不方便也没关系，我再问问别人。",
+          warm:"您好，冒昧问一下，附近有没有洗手间/便利店呀？谢谢您啦。",
+          direct:"你好，请问这里是 XX 吗？麻烦指个方向就行。",
+          humor:"打扰啦，我是路痴本痴，想问个路，万分感谢好心人～",
+          brief:"你好，请问 XX 怎么走？",
+          polite:"您好，冒昧打扰，想向您打听一个地方，若您清楚还望告知，多谢。",
+          playful:"哈喽求助一下，我好像迷路了，请问 XX 在哪边呀？",
+          open:"你好，问个路：XX 往哪走？知道的话麻烦说一下，谢谢。" },
+        risk:{ effect:"开口短、诉求明确、先道谢，陌生人通常愿意帮忙。", avoid:"别跟着追问私人信息，别人指路后就干脆道别，别纠缠。", fallback:"对方不知道就说：没关系，谢谢您啦，我再看看导航。" },
+        practice:{ opener:"（你在教学楼门口，想找对面同学问路）", rounds:[
+          { bot:"你好，有什么事吗？", options:["请问图书馆往哪边走呀？","打扰下，这层有开水间吗？","您好，想问下 XX 教室在哪？"], reply:"哦，往前走右转就到了。" },
+          { bot:"还有别的事吗？", options:["没有了，谢谢您！","那我不打扰您了，再见。","方便再问下卫生间在哪吗？"], reply:"不客气，慢走。" } ] } },
+      { id:"friend", cat:"对方身份", emoji:"🧋", title:"朋友熟人", counterpart:"朋友 / 熟人",
+        desc:"闲聊、约聚、搭把手",
+        line:{
+          gentle:"在吗？想找你聊个事，怕你忙，方便的时候回我就行，不急。",
+          warm:"嘿嘿，最近咋样？好久没唠了，想喊你有空出来吃个饭/溜达溜达。",
+          direct:"找你帮个忙，这事你方便不？不方便直接说，咱不客套。",
+          humor:"紧急呼叫我的搭子！在不在，出来唠五块钱的～",
+          brief:"在吗？有事找你。",
+          polite:"哈喽，好久不见，不知你近期是否有空，想约你小聚一下，不便也没关系。",
+          playful:"宝，你终于出现了！快说今天想跟我分享点啥瓜？",
+          open:"我直接说了啊，想约你周末一块儿，你有空就定时间。" },
+        risk:{ effect:"熟人之间轻松直接，对方回应成本低，不容易冷场。", avoid:"别拿朋友的缺点开玩笑，也别在群里当众让对方下不来台。", fallback:"话说重了可以补：我就随口一说，你别往心里去哈。" },
+        practice:{ opener:"（朋友发来消息：最近忙啥呢？）", rounds:[
+          { bot:"好久没见了，周末出来聚聚？", options:["可以啊，你定地方。","我看看时间，尽量安排。","这周有点满，下周约行不？"], reply:"行，那咱们周末见。" },
+          { bot:"对了，上次那事你想得咋样了？", options:["我还在考虑，回头跟你说。","我想好了，就按之前说的来。","这事我有点犹豫，想再听听你的想法。"], reply:"好，那你想清楚再说。" } ] } },
+      { id:"reject", cat:"社交场合", emoji:"🚪", title:"拒绝邀约", counterpart:"发出邀约的人",
+        desc:"推掉聚餐、聚会、活动",
+        line:{
+          gentle:"谢谢你喊我呀，这个局听着挺有意思的！不过今晚要赶论文，实在走不开。下次有活动我一定报名，你们玩开心，记得拍给我看呀～",
+          warm:"收到邀请挺开心的，只是这次手头事情凑一块儿了，抽不出空。有点小遗憾，咱们改天再约，我请你喝奶茶。",
+          direct:"这次就不去了，最近想留点时间给自己，理由不多说，下次合适的再喊我。",
+          humor:"救命，我今天社交电量直接见底，先告假充个电。满了第一时间蹦出来找你，你们替我多吃两口～",
+          brief:"这次去不了啦，谢谢邀请，下次再约～",
+          polite:"非常感谢你想到我，只是这天已有安排，无法到场，深感歉意，下次活动我尽量跟上。",
+          playful:"报告，本人今日选择躺平充能，活动先溜啦，你们尽兴，不许想我哦～",
+          open:"我直接说：这次不去了，时间实在撞不开，咱们下次再约，不用替我可惜。" },
+        risk:{ effect:"先接住对方好意、再讲清自己的安排，最后留个下次的期待，拒绝不伤面子。", avoid:"别编容易被拆穿的假理由，也别含糊其辞让对方反复劝。", fallback:"对方继续劝可以说：真的谢谢啦，这次就不勉强我了，心意我收到了。" },
+        practice:{ opener:"这周六晚上聚餐，你来不来呀？", rounds:[
+          { bot:"来吧来吧，人都齐了就差你了。", options:["这次真去不了，最近想在家歇歇。","谢谢喊我，我时间实在排不开。","我就不凑这个热闹了，你们玩开心。"], reply:"行吧，那下次再约。" },
+          { bot:"那下次可别再放我们鸽子啊。", options:["好，下次有空我一定到。","看情况哈，能去我提前说。","放心，下次我主动冒泡。"], reply:"说定了啊。" } ] } },
+      { id:"saveface", cat:"社交场合", emoji:"🧊", title:"尴尬救场", counterpart:"在场众人",
+        desc:"冷场破冰、圆回话题",
+        line:{
+          gentle:"大家刚聊到哪了？我刚没跟上，方便我也听听吗？咱们接着这个话题聊。",
+          warm:"我看这会儿有点安静，说个小事：你们最近有没有碰到什么好玩的？我先抛个砖。",
+          direct:"既然冷场了，我直接问一句：最近大家忙什么呢？随便聊，谁先开口都行。",
+          humor:"为了不冷场，我先贡献个冷笑话：为啥社恐不爱出门？因为外面的人都比我会社交！",
+          brief:"我换个话题：最近有啥好玩的吗？",
+          polite:"场面稍显安静，我来起个头，不知大家最近在忙些什么，愿意分享的都可以聊聊。",
+          playful:"气氛需要添把柴，谁有瓜赶紧抛出来，我先搬好小板凳～",
+          open:"我自我介绍下，我是小X，性格随和，有活动喊我一声就行。" },
+        risk:{ effect:"主动抛话题能把气氛拉回来，别人会觉得你活络、会照顾场面。", avoid:"别当众点破「好尴尬」，也别强行讲没人接的梗。", fallback:"话题没人接就笑着收尾：看来这个话题太冷了，咱们换一个。" },
+        practice:{ opener:"（聚会里大家突然安静下来，没人说话）", rounds:[
+          { bot:"（众人沉默，低头看手机）", options:["你们最近有没有看什么好玩的剧？","我先自我介绍下，我是小X。","说起来，这家店东西还不错，你们点了啥？"], reply:"哦对，我最近追了个剧还挺好看。" },
+          { bot:"那你平时都喜欢看什么类型？", options:["我比较喜欢轻松一点的，解压。","啥都看，你推荐一个？","我看得不多，主要听你们聊。"], reply:"回头我推你两部。" } ] } },
+      { id:"speak", cat:"社交场合", emoji:"✋", title:"课堂公开发言", counterpart:"老师和同学",
+        desc:"举手回答、表达观点",
+        line:{
+          gentle:"老师，我有个不太成熟的想法，想补充一下，说得不对大家多指正哈。",
+          warm:"我说说我的看法，不一定对，就是把思路讲出来，也想听听其他同学怎么想。",
+          direct:"老师，我观点很明确：我觉得应该这样看，理由有两点，不同意见可以直接反驳我。",
+          humor:"先深呼吸一口……我是今天鼓起勇气发言的小X，说得紧张也请大家别笑我～",
+          brief:"我补充一点：我是这么看的，说完了。",
+          polite:"不好意思打断一下，关于这个话题我有些个人想法，如有不当之处恳请老师和同学批评指正。",
+          playful:"轮到我了！观点已备好，万一卡壳麻烦给我几秒缓冲，谢谢捧场～",
+          open:"我来回答一下，思路是这样的，哪里有遗漏大家直接指出来。" },
+        risk:{ effect:"先声明是个人想法，降低被反驳的压力，发言也显得谦虚有条理。", avoid:"别占用太久，别跑题，被老师追问时别慌着否认自己的观点。", fallback:"答不上来时可以说：这个点我还没想清楚，课后我再查一下补充。" },
+        practice:{ opener:"老师：这位同学，你来说说对这个问题的看法？", rounds:[
+          { bot:"（全班看向你）", options:["我个人觉得应该从这两点来看……","我还没想得很成熟，先说说思路。","我的看法是这样，不一定对。"], reply:"嗯，然后呢？" },
+          { bot:"你这个观点的依据是什么？", options:["主要来自课上讲过的这个知识点。","我是结合自己的理解推出来的。","这部分我考虑得还不够深，课后再完善。"], reply:"好，请坐。" } ] } },
+      { id:"ask", cat:"社交场合", emoji:"🤲", title:"求助 / 借东西", counterpart:"同学或朋友",
+        desc:"借物、问经验、搭把手",
+        line:{
+          gentle:"你好，方便问下，有没有多余的 XX 可以借我用下？我小心保管，用完按时还，不方便也没事。",
+          warm:"打扰啦，这事我遇到点困难，想看看你能不能给点建议，你有余力再帮我就好。",
+          direct:"你好，想借下 XX，用完就还，爱护好，可以的话我直接过去拿。",
+          humor:"紧急求助！本人 XX 临时离家出走，想借你的救个急，保证温柔对待、按时归还！",
+          brief:"XX 能借我用下吗？用完就还。",
+          polite:"不好意思开口麻烦你，若这件事对你不算费事，希望能得到你的帮助，不方便我再另想办法。",
+          playful:"在吗在吗，申请当一回伸手党，借个东西/问个经验，事成请你喝水～",
+          open:"这事你比较熟，给我指个方向就行，能帮我省很多事，谢谢。" },
+        risk:{ effect:"把归还时间和保管承诺说清楚，对方借得放心，拒绝压力也小。", avoid:"别借贵重物品不打招呼，别用完拖着不还。", fallback:"对方为难就说：没事没事，不方便就算了，我再想想别的办法。" },
+        practice:{ opener:"（你想借同学的笔记/充电器）", rounds:[
+          { bot:"啊，你要借什么？", options:["笔记能借我拍一下吗？明天还你。","充电器方便借我用一晚吗？","想问下这道题你是怎么做的？"], reply:"可以啊，拿去吧。" },
+          { bot:"你记得还我啊。", options:["放心，明天一早就还你。","用完我放你桌上。","谢谢啦，下次有需要我也帮你。"], reply:"好，不急。" } ] } },
+      { id:"apology", cat:"社交场合", emoji:"🙇", title:"道歉与和解", counterpart:"被你影响的人",
+        desc:"说错话、做错事后修复",
+        line:{
+          gentle:"不好意思啊，这事是我考虑不周，给你添麻烦了，我心里挺过意不去，以后多注意。",
+          warm:"真抱歉，刚才我反思了下，确实处理得不妥，让你不舒服了跟我说，我来调整。",
+          direct:"这事我认错，是我没做好，给你造成麻烦了，后面我改，有意见你直接讲。",
+          humor:"先鞠个躬，刚才是我手滑惹事了，诚意已打包寄出，求把我从小黑屋放出来～",
+          brief:"对不起，是我的问题，下次注意。",
+          polite:"实在抱歉，由于我的疏忽给您带来了不便，我会认真改正，也希望能得到您的谅解。",
+          playful:"翻车了翻车了，赔罪外加一杯奶茶，请求大人不计小人过，翻篇翻篇！",
+          open:"我承认这次不对，不找借口，责任我担着，先把问题解决。" },
+        risk:{ effect:"先认责任、再讲补救，对方情绪容易平复，关系不至于留疙瘩。", avoid:"别一边道歉一边说「但是你也有错」，别敷衍一句就翻篇。", fallback:"对方还在气头上可以说：我知道你现在不舒服，我不催你原谅，等你缓一缓我们再聊。" },
+        practice:{ opener:"（你不小心说错话/弄坏了对方东西）", rounds:[
+          { bot:"你刚才那样说，我确实有点不舒服。", options:["对不起，是我没考虑到你的感受。","我反思了下，这事我处理得不妥。","我不是故意的，但结果确实影响到你了。"], reply:"嗯，你说说打算怎么办？" },
+          { bot:"那以后注意点。", options:["好，我记下了，下次不会这样。","我会改，也谢谢你直接跟我说。","这事我补回来，你看这样行吗？"], reply:"行，说开就好了。" } ] } },
+      { id:"confess", cat:"社交场合", emoji:"💗", title:"表白好感", counterpart:"有好感的人",
+        desc:"说出心意、试探关系",
+        line:{
+          gentle:"想了挺久还是跟你说：我对你印象一直很好，相处下来挺有好感的，不想给你压力，你慢慢回我就好。",
+          warm:"其实我挺喜欢跟你聊天的，也很在意你，犹豫很久才开口，你要是没同样想法也没关系。",
+          direct:"我直说，我喜欢你，想跟你试着相处，答案是什么都行，我尊重你，不拖着彼此。",
+          humor:"纠结八百回合，坦白一下：好像有点喜欢你。情话库存不多，但诚意管够，给个试用期不？",
+          brief:"我对你有好感，想跟你多了解一下。",
+          polite:"犹豫再三还是想告知你：我对你颇有好感，并无施压之意，希望你能顺其自然地回应。",
+          playful:"报告！心动值爆表，你被我列入重点关注名单，接受拒绝都请给个痛快哈～",
+          open:"我对你是认真的，想确认下你的想法，行就在一起了解，不行咱们体面收场。" },
+        risk:{ effect:"把心意和「不施压」一起说出口，无论结果如何都体面，不会把对方逼到墙角。", avoid:"别当众表白让人下不来台，别用感动绑架对方，被拒后别纠缠。", fallback:"被婉拒可以说：没事，我就是想让你知道，你不用有负担，咱们还能正常相处。" },
+        practice:{ opener:"（你和对方聊了一阵，打算说出心意）", rounds:[
+          { bot:"你今天找我，是有什么事吗？", options:["有句话我想了挺久，还是想跟你说。","其实我挺喜欢跟你聊天的，也很在意你。","我对你有好感，想认真跟你聊聊。"], reply:"哦？你说说看。" },
+          { bot:"（听完后）我需要想想。", options:["没问题，你慢慢想，我不催你。","我就是表达心意，你怎么回我都接受。","不管结果怎样，谢谢你愿意听我说。"], reply:"好，我想清楚告诉你。" } ] } },
+      { id:"quit", cat:"社交场合", emoji:"🚪", title:"退出社团组织", counterpart:"社团负责人 / 成员",
+        desc:"体面退出、交接清楚",
+        line:{
+          gentle:"学长学姐，我考虑下来打算退出社团了，这段经历很珍惜，离开是我个人精力安排，不是对团队有意见。",
+          warm:"打扰啦，我课程比较紧，担心留下来没法全心投入，反而拖大家后腿，后续交接我会配合做好。",
+          direct:"我正式说下：我退出社团，个人时间安排不过来，交接按流程走完，不用挽留。",
+          humor:"各位，本人因学业大脑告急申请退团，江湖有缘再见，祝咱们社团人气长虹！",
+          brief:"我打算退出社团，后续交接我配合完成，谢谢大家。",
+          polite:"因个人规划调整，接下来我将无法继续参与社团活动，在此郑重道别，感谢大家一直以来的照顾。",
+          playful:"报告组织，我暂时下线副本啦，友谊和技能都带走了，以后随叫随到～",
+          open:"退出决定我想清楚了，不是一时冲动，手上的事交接清楚，感谢之前一起合作。" },
+        risk:{ effect:"先说感谢、再说原因和交接态度，离开得体，平时攒的人情不至于断掉。", avoid:"别在群里突然消失，别吐槽团队和老成员，走之前把责任内的事交清楚。", fallback:"被挽留可以说：我已经考虑成熟了，交接我一定做好，以后活动有空我也会来捧场。" },
+        practice:{ opener:"（你找到负责人说明想退团）", rounds:[
+          { bot:"怎么突然想退出了？是哪里不开心吗？", options:["不是团队的问题，主要是我学业精力顾不过来。","我想了挺久，个人规划需要调整一下。","担心留在团里没法全心投入，反而耽误事。"], reply:"那你手上的工作怎么办？" },
+          { bot:"交接清楚再走也行。", options:["放心，我会把负责的部分整理好交给下一位。","交接流程我配合走完，不会撂挑子。","这段时间谢谢大家照顾了。"], reply:"行，那祝你顺利。" } ] } },
+      { id:"leave", cat:"社交场合", emoji:"📝", title:"请假 / 迟到说明", counterpart:"老师 / 上级",
+        desc:"向老师或上级报备",
+        line:{
+          gentle:"老师您好，今天身体不太舒服/有点急事，想请个假，落下的课我找同学补笔记跟上，麻烦您批准。",
+          warm:"老师，抱歉今天可能晚到一会儿，路上有点突发情况，我尽快赶，落下的课后补。",
+          direct:"老师好，我今天请假，身体不适，功课自己补，作业按时交，请批假。",
+          humor:"报告，今天身体临时罢工，申请请假一天养一养，保证不掉队，恳请批准～",
+          brief:"老师，今天请假一天，作业按时交。",
+          polite:"因个人原因明天课程我无法到场，提前向您报备，相关任务我会按时完成，望您谅解。",
+          playful:"今早闹钟跟我打架，我输了，可能晚到几分钟，路上飞奔中，求手下留情！",
+          open:"我明天缺席一次，提前说一声，任务不落下，材料自己找齐。" },
+        risk:{ effect:"提前说明原因 + 承诺补上任务，老师更容易批假，印象分也不会掉。", avoid:"别临时卡点才请假，别编造重病等容易穿帮的理由，落下的内容要真补。", fallback:"假没批下来可以说：那我尽量赶过来，实在不行课后一定找您补落下的内容。" },
+        practice:{ opener:"（你给老师发消息说明天请假）", rounds:[
+          { bot:"明天为什么不来上课？", options:["身体不太舒服，想在家休息一天。","家里有点急事需要处理一下。","有点事安排不开，提前跟您报备。"], reply:"那作业别落下。" },
+          { bot:"落下的内容自己补上。", options:["好的老师，我找同学借笔记跟上。","没问题，课后我自己看资料补。","谢谢老师提醒，我会完成的。"], reply:"行，注意休息。" } ] } }
+    ];
+
+    const FALLBACK_LINE = {
+      gentle:"关于这件事，我想还是先跟你好好说下，我希望两边都舒服，你有不同想法咱们慢慢商量。",
+      warm:"这事我琢磨了下，想跟你聊一聊，我这边是这么考虑的，也想听听你的意思。",
+      direct:"我就直说了：想法是这样，有不同意见当场讲，不绕弯子。",
+      humor:"这题，社恐大脑先跑了圈小剧场，最后决定轻松开口：哈喽，我是这么想的～",
+      brief:"我是这么想的，你看行吗？",
+      polite:"冒昧提及此事，我的想法如下，如有考虑不周之处，还请包涵。",
+      playful:"报告！话术已加载，这就跟你唠唠我的想法，顺眼就用，不顺眼再换～",
+      open:"我直接说：我倾向这么处理，咱们尽快定下来，后面也好安排。"
+    };
+    // 自由输入模式：把用户描述的处境 {s} 自然带进话术
+    const FREE_LINE = {
+      gentle:"关于「{s}」，我想还是先跟你好好说下：我这边是这么考虑的，有不妥的地方咱们再慢慢商量，你看行吗？",
+      warm:"说到「{s}」，我也琢磨了一下，想跟你聊聊我的想法，也听听你的意思，咱们配合着来。",
+      direct:"关于「{s}」，我直说了：我的想法是这样，有不同意见当场讲，不绕弯子。",
+      humor:"咳，「{s}」这事儿我小剧场跑完一圈，最后决定轻松开口：哈喽，我是这么想的～",
+      brief:"说到「{s}」，我的想法是这样，你看行吗？",
+      polite:"关于「{s}」，冒昧说下我的想法，考虑不周的地方，还请你多包涵。",
+      playful:"报告！「{s}」的想法已打包送达，顺眼就用，不顺眼咱们再改～",
+      open:"关于「{s}」，我直接说：我倾向这么处理，咱们尽快定下来，后面也好安排。"
+    };
+    const FREE_RISK = {
+      effect:"先把自己的意思和处境说清楚，对方容易接话，也不容易误解。",
+      avoid:"别绕太多圈让对方猜，也别把话说得太满、不留余地。",
+      fallback:"万一这句说出口有点生硬，可以补一句：我也是临时想到的，咱们再商量。"
+    };
+    const FALLBACK_RISK = {
+      effect:"先把态度说清楚，对方容易接话，也不容易产生误会。",
+      avoid:"语气别太冲，也别含糊到让对方猜半天。",
+      fallback:"话说得不太妥时，补一句：我也是临时想到的，咱们再商量。"
+    };
+    const GENERIC_PRACTICE = {
+      opener:"你好，今天想聊点什么？",
+      rounds:[
+        { bot:"嗯，你继续说，我听着呢。", options:["我就是想先跟你对一下这个事。","我这边是这么考虑的，你听听看。","事情是这样的，我慢慢跟你说。"], reply:"好，我明白了。" },
+        { bot:"那你希望我怎么配合？", options:["你方便的话按这个来就行。","有问题咱们随时沟通。","我先这样安排，看情况再调整。"], reply:"行，那就这么办。" }
+      ]
+    };
+
+    /* ==================== 本地持久化 ==================== */
+    // 加载：优先读 localStorage；为空 / 解析失败时回退到内置默认值
+    function load(key, fallback){
+      try{
+        const v=localStorage.getItem(key);
+        if(v==null||v==="") return fallback;
+        return JSON.parse(v);
+      }catch(e){ return fallback; }
+    }
+    // 保存：整体 JSON.stringify 写入 localStorage；写回校验，失败时给出简单提示
+    function save(key,val){
+      try{
+        const raw=JSON.stringify(val);
+        localStorage.setItem(key,raw);
+        const back=localStorage.getItem(key);
+        if(back===raw) return true;
+        toast("保存失败：未能写入本机存储"); return false;
+      }catch(e){ toast("保存失败：本机存储不可用（可能处于隐私模式），本次改动不会保留"); return false; }
+    }
+    // 检测本机存储是否可用
+    function storageAvailable(){
+      try{ const k="__ht_storage_test__"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return true; }
+      catch(e){ return false; }
+    }
+
+    let personas = load("ht_personas", []);
+    let activePersonaId = load("ht_active_persona", null);
+    let personaHidden = load("ht_persona_hidden", {});
+    let customScenarios = load("ht_custom_scenarios", []);
+    let favorites = load("ht_favorites", []);
+    let styleOrder = load("ht_style_order", STYLE_DEFS.map(d=>d.key));
+    let scenarioOrder = load("ht_scenario_order", BUILTIN_PRESETS.map(p=>p.id));
+    let scenarioHidden = load("ht_scenario_hidden", {});
+    // 记录本机是否已有任何人设数据（用于判断是否需要首次播种默认人设）
+    const personasKeyAbsent = (function(){ try{ return localStorage.getItem("ht_personas")==null; }catch(e){ return true; } })();
+
+    // 类型兜底：避免旧数据 / 异常数据导致页面崩溃
+    if(!Array.isArray(personas)) personas=[];
+    if(!Array.isArray(customScenarios)) customScenarios=[];
+    if(!Array.isArray(favorites)) favorites=[];
+    if(!Array.isArray(styleOrder)) styleOrder=STYLE_DEFS.map(d=>d.key);
+    if(!Array.isArray(scenarioOrder)) scenarioOrder=BUILTIN_PRESETS.map(p=>p.id);
+    if(personaHidden==null||typeof personaHidden!=="object") personaHidden={};
+    if(scenarioHidden==null||typeof scenarioHidden!=="object") scenarioHidden={};
+
+    let activeSource = "free";
+    let activeScenarioId = null;
+    let practiceState = null;
+    let dirty = false;
+
+    /* ==================== DOM ==================== */
+    const $ = (id)=>document.getElementById(id);
+    const personaList=$("personaList"), hiddenPersonaWrap=$("hiddenPersonaWrap"),
+      visibleScenarios=$("visibleScenarios"), hiddenScenarioWrap=$("hiddenScenarioWrap"),
+      freeInput=$("freeInput"), styleGrid=$("styleGrid"), styleCount=$("styleCount"),
+      resultArea=$("resultArea"), favArea=$("favArea"), dialogue=$("dialogue"),
+      practiceOptions=$("practiceOptions"), practiceFinish=$("practiceFinish"),
+      practiceCard=$("practiceCard"), modalOverlay=$("modalOverlay"), modalBox=$("modalBox"), toastEl=$("toast"),
+      storageNote=$("storageNote");
+
+    function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    function uid(){ return "id_" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+    function toast(msg){ toastEl.textContent=msg; toastEl.classList.add("show"); setTimeout(()=>toastEl.classList.remove("show"),1800); }
+    function moveInArray(arr, id, dir){ const i=arr.indexOf(id); const j=i+dir; if(i<0||j<0||j>=arr.length) return arr; const n=[...arr]; [n[i],n[j]]=[n[j],n[i]]; return n; }
+
+    /* ==================== 风格渲染与排序 ==================== */
+    function renderStyles(){
+      styleGrid.innerHTML="";
+      const order = styleOrder.filter(k=>STYLE_MAP[k]);
+      STYLE_DEFS.forEach(d=>{ if(!order.includes(d.key)) order.push(d.key); });
+      order.forEach((key, idx)=>{
+        const def=STYLE_MAP[key];
+        const label=document.createElement("label");
+        label.className="style-option";
+        label.innerHTML=`
+          <input type="checkbox" name="style" value="${def.key}" />
+          <div class="icon">${def.icon}</div><div class="name">${def.name}</div><div class="desc">${def.desc}</div>
+          <div class="op-set p-op">
+            <button type="button" class="op-btn" data-op="up" ${idx===0?"disabled":""}>↑</button>
+            <button type="button" class="op-btn" data-op="down" ${idx===order.length-1?"disabled":""}>↓</button>
+          </div>`;
+        label.querySelector('input').addEventListener("change",()=>{ updateCount(); regenerateIfDirty(); });
+        label.querySelector('[data-op="up"]').addEventListener("click",(e)=>{ e.preventDefault(); e.stopPropagation(); moveStyle(key,-1); });
+        label.querySelector('[data-op="down"]').addEventListener("click",(e)=>{ e.preventDefault(); e.stopPropagation(); moveStyle(key,1); });
+        styleGrid.appendChild(label);
+      });
+      updateCount();
+    }
+    function moveStyle(key, dir){
+      styleOrder=moveInArray(styleOrder,key,dir);
+      save("ht_style_order",styleOrder); renderStyles(); restoreStyleChecks();
+    }
+    function updateCount(){ styleCount.textContent=`已选 ${document.querySelectorAll('input[name="style"]:checked').length} 种`; }
+    function selectedStyles(){ return [...document.querySelectorAll('input[name="style"]:checked')].map(i=>i.value); }
+    function setStyles(keys){ document.querySelectorAll('input[name="style"]').forEach(i=>{ i.checked=keys.includes(i.value); }); updateCount(); }
+    function restoreStyleChecks(){ const p=getActivePersona(); if(p) setStyles(p.styles); }
+
+    /* ==================== 人设渲染 / 排序 / 隐藏 ==================== */
+    function getActivePersona(){ return personas.find(p=>p.id===activePersonaId) || personas[0]; }
+
+    function renderPersonas(){
+      personaList.innerHTML="";
+      const visible=personas.filter(p=>!personaHidden[p.id]);
+      visible.forEach((p, idx)=>{
+        const card=document.createElement("div");
+        card.className="persona-card"+(p.id===activePersonaId?" active":"");
+        const tags=p.styles.map(k=>`<span>${STYLE_MAP[k]?STYLE_MAP[k].name:k}</span>`).join("");
+        card.innerHTML=`
+          <div class="p-name">${esc(p.name)}</div>
+          <div class="p-desc">${esc(p.desc)}</div>
+          <div class="p-tags">${tags}</div>
+          <div class="op-set p-op">
+            <button type="button" class="op-btn" data-op="up" ${idx===0?"disabled":""}>↑</button>
+            <button type="button" class="op-btn" data-op="down" ${idx===visible.length-1?"disabled":""}>↓</button>
+            <button type="button" class="op-btn" data-op="hide">🙈</button>
+            <button type="button" class="op-btn" data-op="edit">✏️</button>
+            <button type="button" class="op-btn" data-op="del">🗑</button>
+          </div>`;
+        card.addEventListener("click",(e)=>{
+          const op=e.target.closest("button")?.dataset.op;
+          if(op==="up"){ movePersona(p.id,-1); return; }
+          if(op==="down"){ movePersona(p.id,1); return; }
+          if(op==="hide"){ togglePersonaHide(p.id,true); return; }
+          if(op==="edit"){ openPersonaModal(p); return; }
+          if(op==="del"){ deletePersona(p.id); return; }
+          selectPersona(p.id);
+        });
+        personaList.appendChild(card);
+      });
+
+      // 隐藏人设折叠收纳
+      const hidden=personas.filter(p=>personaHidden[p.id]);
+      if(hidden.length===0){ hiddenPersonaWrap.style.display="none"; hiddenPersonaWrap.innerHTML=""; return; }
+      hiddenPersonaWrap.style.display="block";
+      hiddenPersonaWrap.innerHTML=`<div class="fold-group"><div class="fold-label">🙈 已隐藏的人设（${hidden.length}）</div><div class="fold-list"></div></div>`;
+      const list=hiddenPersonaWrap.querySelector(".fold-list");
+      hidden.forEach(p=>{
+        const item=document.createElement("div"); item.className="fold-item";
+        item.innerHTML=`<div class="f-title">${esc(p.name)}<small>${esc(p.desc)}</small></div>`;
+        const restore=document.createElement("button"); restore.className="mini-btn"; restore.textContent="👁 恢复显示";
+        restore.addEventListener("click",()=>togglePersonaHide(p.id,false));
+        item.appendChild(restore); list.appendChild(item);
+      });
+    }
+
+    function selectPersona(id){
+      activePersonaId=id; save("ht_active_persona",id);
+      const p=personas.find(x=>x.id===id);
+      setStyles(p.styles); renderPersonas(); regenerateIfDirty();
+      toast(`已切换人设：${p.name}`);
+    }
+    function movePersona(id, dir){
+      personas=moveInArray(personas,id,dir);
+      save("ht_personas",personas); renderPersonas();
+    }
+    function togglePersonaHide(id, hide){
+      if(hide){ personaHidden[id]=true; } else { delete personaHidden[id]; }
+      save("ht_persona_hidden",personaHidden); renderPersonas();
+    }
+    function deletePersona(id){
+      if(personas.length<=1){ toast("至少保留一套人设"); return; }
+      const p=personas.find(x=>x.id===id);
+      if(!confirm(`确定删除人设「${p.name}」吗？`)) return;
+      personas=personas.filter(x=>x.id!==id); save("ht_personas",personas);
+      delete personaHidden[id]; save("ht_persona_hidden",personaHidden);
+      if(activePersonaId===id){ activePersonaId=personas[0].id; save("ht_active_persona",activePersonaId); setStyles(personas[0].styles); }
+      renderPersonas(); regenerateIfDirty(); toast("人设已删除");
+    }
+
+    /* ==================== 场景合并 / 渲染 / 排序 / 隐藏 ==================== */
+    function allScenarioList(){
+      const builtin=BUILTIN_PRESETS.map(p=>({ id:p.id, source:"builtin", title:p.title, emoji:p.emoji, counterpart:p.counterpart, desc:p.desc, cat:p.cat }));
+      const custom=customScenarios.map(c=>({ id:c.id, source:"custom", title:c.title, emoji:"🧩", counterpart:c.counterpart, desc:c.background||"", cat:"我的场景" }));
+      const merged=[...builtin,...custom];
+      const order=scenarioOrder.filter(id=>merged.some(m=>m.id===id));
+      merged.forEach(m=>{ if(!order.includes(m.id)) order.push(m.id); });
+      return merged.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+    }
+
+    function renderScenarios(){
+      const list=allScenarioList();
+      const visible=list.filter(s=>!scenarioHidden[s.id]);
+      const hidden=list.filter(s=>scenarioHidden[s.id]);
+
+      // 可见场景按分组展示
+      visibleScenarios.innerHTML="";
+      const cats=[...new Set(visible.map(v=>v.cat))];
+      cats.forEach(cat=>{
+        const group=document.createElement("div"); group.className="cat-group";
+        group.innerHTML=`<div class="cat-label">${esc(cat)}</div>`;
+        const grid=document.createElement("div"); grid.className="preset-grid";
+        visible.filter(v=>v.cat===cat).forEach((s,idx,arr)=>grid.appendChild(buildScenarioCard(s,idx,arr.length)));
+        group.appendChild(grid); visibleScenarios.appendChild(group);
+      });
+
+      // 隐藏场景：按「对方身份 / 社交场合 / 我的场景」分组建折叠收纳，互不混排
+      if(hidden.length===0){ hiddenScenarioWrap.style.display="none"; hiddenScenarioWrap.innerHTML=""; return; }
+      hiddenScenarioWrap.style.display="block";
+      hiddenScenarioWrap.innerHTML="";
+      const hiddenCats=[...new Set(hidden.map(h=>h.cat))];
+      hiddenCats.forEach(cat=>{
+        const group=document.createElement("div"); group.className="fold-group";
+        group.innerHTML=`<div class="fold-label">🙈 已隐藏 · ${esc(cat)}（${hidden.filter(h=>h.cat===cat).length}）</div><div class="fold-list"></div>`;
+        const listEl=group.querySelector(".fold-list");
+        hidden.filter(h=>h.cat===cat).forEach(s=>{
+          const item=document.createElement("div"); item.className="fold-item";
+          item.innerHTML=`<div class="f-title">${s.emoji} ${esc(s.title)}<small>对象：${esc(s.counterpart||"未填写")}</small></div>`;
+          const restore=document.createElement("button"); restore.className="mini-btn"; restore.textContent="👁 恢复显示";
+          restore.addEventListener("click",()=>toggleHide(s.id,false));
+          item.appendChild(restore); listEl.appendChild(item);
+        });
+        hiddenScenarioWrap.appendChild(group);
+      });
+    }
+
+    function buildScenarioCard(s, idx, total){
+      const btn=document.createElement("button");
+      btn.className="preset"+(activeSource===(s.source==="builtin"?"builtin":"custom")&&activeScenarioId===s.id?" active":"");
+      const isCustom=s.source==="custom";
+      btn.innerHTML=`
+        <div class="p-emoji">${s.emoji}</div>
+        <div class="p-title">${esc(s.title)}</div>
+        <div class="p-desc">对象：${esc(s.counterpart||"未填写")}${s.desc?" · "+esc(s.desc):""}</div>
+        <div class="op-set p-op">
+          <button type="button" class="op-btn" data-op="up" ${idx===0?"disabled":""}>↑</button>
+          <button type="button" class="op-btn" data-op="down" ${idx===total-1?"disabled":""}>↓</button>
+          <button type="button" class="op-btn" data-op="hide">🙈</button>
+          ${isCustom?`<button type="button" class="op-btn" data-op="edit">✏️</button><button type="button" class="op-btn" data-op="del">🗑</button>`:""}
+        </div>`;
+      btn.addEventListener("click",(e)=>{
+        const op=e.target.closest("button")?.dataset.op;
+        if(op==="up"){ moveScenario(s.id,-1); return; }
+        if(op==="down"){ moveScenario(s.id,1); return; }
+        if(op==="hide"){ toggleHide(s.id,true); return; }
+        if(op==="edit"){ openScenarioModal(customScenarios.find(c=>c.id===s.id)); return; }
+        if(op==="del"){ deleteScenario(s.id); return; }
+        selectScenario(s);
+      });
+      return btn;
+    }
+
+    function moveScenario(id, dir){
+      scenarioOrder=moveInArray(scenarioOrder,id,dir);
+      save("ht_scenario_order",scenarioOrder); renderScenarios();
+    }
+    function toggleHide(id, hide){
+      if(hide){ scenarioHidden[id]=true; if(activeScenarioId===id){ activeSource="free"; activeScenarioId=null; freeInput.value=""; } }
+      else{ delete scenarioHidden[id]; }
+      save("ht_scenario_hidden",scenarioHidden); renderScenarios(); regenerateIfDirty();
+    }
+    function selectScenario(s){
+      activeSource=s.source; activeScenarioId=s.id;
+      const custom=customScenarios.find(c=>c.id===s.id);
+      freeInput.value=custom?(custom.background||custom.title):"";
+      renderScenarios(); generateReplies();
+    }
+    function deleteScenario(id){
+      const c=customScenarios.find(x=>x.id===id);
+      if(!confirm(`确定删除场景「${c.title}」吗？`)) return;
+      customScenarios=customScenarios.filter(x=>x.id!==id); save("ht_custom_scenarios",customScenarios);
+      scenarioOrder=scenarioOrder.filter(x=>x!==id); save("ht_scenario_order",scenarioOrder);
+      delete scenarioHidden[id]; save("ht_scenario_hidden",scenarioHidden);
+      if(activeScenarioId===id){ activeSource="free"; activeScenarioId=null; freeInput.value=""; }
+      renderScenarios(); regenerateIfDirty(); toast("场景已删除");
+    }
+
+    function resolveScenario(){
+      if(activeSource==="builtin"){
+        const p=BUILTIN_PRESETS.find(x=>x.id===activeScenarioId);
+        if(p) return { source:"builtin", label:p.title, counterpart:p.counterpart, line:p.line, risk:p.risk, practice:p.practice, emoji:p.emoji };
+      }
+      if(activeSource==="custom"){
+        const c=customScenarios.find(x=>x.id===activeScenarioId);
+        if(c) return { source:"custom", label:c.title, counterpart:c.counterpart, background:c.background, line:FALLBACK_LINE, risk:FALLBACK_RISK, practice:null, emoji:"🧩" };
+      }
+      const text=freeInput.value.trim();
+      return { source:"free", label:text, counterpart:"", background:text, line:FREE_LINE, risk:FREE_RISK, practice:null, emoji:"✍️" };
+    }
+
+    /* 按人设语气做轻微调整：腼腆/慢热留余地，干脆人设去掉多余软尾 */
+    function applyPersonaVoice(persona, styleKey, text){
+      if(!persona) return text;
+      const soft = ["p_intro","p_slow","p_distant","p_softfirm"].includes(persona.id) || persona.styles.includes("gentle");
+      const brisk = ["p_direct","p_open"].includes(persona.id) || persona.styles.includes("direct");
+      if(brisk){ text=text.replace(/，你看方便吗？$/,"").replace(/，你看行吗？$/,"。"); }
+      else if(soft && ["gentle","warm","brief","polite"].includes(styleKey) && !/[？?～啦呀吧呢哈]$/.test(text)){ text+="，你看方便吗？"; }
+      return text;
+    }
+
+    /* ==================== 生成话术 ==================== */
+    function generateReplies(){
+      const sc=resolveScenario();
+      const styles=selectedStyles();
+      if(!sc.label){ dirty=false; freeInput.focus(); resultArea.innerHTML='<div class="result-empty"><div class="big">✍️</div><div>先点选一个场景，或在下方描述你的情况。</div></div>'; return; }
+      if(styles.length===0){ resultArea.innerHTML='<div class="result-empty"><div class="big">🏷️</div><div>请至少勾选一种说话风格，再生成话术。</div></div>'; return; }
+
+      const persona=getActivePersona();
+      const ctx=sc.background||sc.label;
+      const shortCtx=ctx.length>22?ctx.slice(0,22)+"…":ctx;
+      const replies=styles.map((key,idx)=>({
+        index:idx+1, style:key,
+        text:applyPersonaVoice(persona,key,(sc.line[key]||FALLBACK_LINE[key]).replaceAll("{s}",shortCtx))
+      }));
+      dirty=true;
+      renderReplies(replies, sc, persona);
+    }
+    function regenerateIfDirty(){ if(dirty) generateReplies(); }
+
+    function renderReplies(replies, sc, persona){
+      resultArea.innerHTML='<div class="reply-list" id="replyList"></div>';
+      const list=$("replyList");
+      replies.forEach(reply=>{
+        const def=STYLE_MAP[reply.style];
+        const card=document.createElement("div"); card.className="reply-card";
+        const fav=isFav(reply.text);
+
+        const head=document.createElement("div"); head.className="reply-head";
+        const label=document.createElement("span"); label.className="reply-label";
+        label.innerHTML=`${def.icon} 话术 ${reply.index}`;
+        const tags=document.createElement("div"); tags.className="reply-tags";
+        tags.innerHTML=`<span class="reply-tag">${esc(def.name)}</span><span class="reply-tag">人设：${esc(persona.name)}</span>`;
+        const ops=document.createElement("div"); ops.className="reply-ops";
+        const favBtn=document.createElement("button"); favBtn.className="fav-btn"+(fav?" on":""); favBtn.textContent=fav?"⭐ 已收藏":"☆ 收藏";
+        favBtn.addEventListener("click",()=>toggleFav(reply, sc, persona, favBtn));
+        const copyBtn=document.createElement("button"); copyBtn.className="copy-btn"; copyBtn.textContent="📋 一键复制";
+        copyBtn.addEventListener("click",()=>copyText(reply.text,copyBtn));
+        ops.appendChild(favBtn); ops.appendChild(copyBtn);
+        head.appendChild(label); head.appendChild(tags); head.appendChild(ops);
+
+        const textEl=document.createElement("div"); textEl.className="reply-text"; textEl.textContent=reply.text;
+        const riskBox=document.createElement("div"); riskBox.className="risk";
+        riskBox.innerHTML=
+          `<div class="risk-row"><span class="r-label">预期效果</span><span class="r-text">${esc(sc.risk.effect)}</span></div>`+
+          `<div class="risk-row"><span class="r-label">避雷点</span><span class="r-text">${esc(sc.risk.avoid)}</span></div>`+
+          `<div class="risk-row"><span class="r-label">补救话术</span><span class="r-text">${esc(sc.risk.fallback)}</span></div>`;
+
+        card.appendChild(head); card.appendChild(textEl); card.appendChild(riskBox);
+        list.appendChild(card);
+      });
+    }
+
+    /* ==================== 收藏 ==================== */
+    function isFav(text){ return favorites.some(f=>f.text===text); }
+    function toggleFav(reply, sc, persona, btn){
+      if(isFav(reply.text)){
+        favorites=favorites.filter(f=>f.text!==reply.text);
+        btn.classList.remove("on"); btn.textContent="☆ 收藏"; toast("已取消收藏");
+      } else {
+        favorites.unshift({ id:uid(), text:reply.text, styleName:STYLE_MAP[reply.style].name, persona:persona.name, scenario:sc.label, savedAt:Date.now() });
+        btn.classList.add("on"); btn.textContent="⭐ 已收藏"; toast("已收藏到本机");
+      }
+      save("ht_favorites",favorites); renderFavs();
+    }
+    function renderFavs(){
+      if(favorites.length===0){ favArea.innerHTML='<div class="result-empty"><div class="big">📌</div><div>还没有收藏，点击话术卡片上的星星即可收藏。</div></div>'; return; }
+      favArea.innerHTML="";
+      favorites.forEach(f=>{
+        const item=document.createElement("div"); item.className="fav-item";
+        const meta=document.createElement("div"); meta.className="fav-meta";
+        const time=new Date(f.savedAt);
+        meta.innerHTML=`<span>场景：${esc(f.scenario)}</span><span>风格：${esc(f.styleName)}</span><span>人设：${esc(f.persona)}</span><span>${time.toLocaleDateString()}</span>`;
+        const txt=document.createElement("div"); txt.className="fav-text"; txt.textContent=f.text;
+        const ops=document.createElement("div"); ops.className="fav-ops";
+        const copy=document.createElement("button"); copy.className="copy-btn"; copy.textContent="📋 复制";
+        copy.addEventListener("click",()=>copyText(f.text,copy));
+        const del=document.createElement("button"); del.className="fav-btn"; del.textContent="🗑 移除";
+        del.addEventListener("click",()=>{ favorites=favorites.filter(x=>x.id!==f.id); save("ht_favorites",favorites); renderFavs(); regenerateIfDirty(); });
+        ops.appendChild(copy); ops.appendChild(del);
+        item.appendChild(meta); item.appendChild(txt); item.appendChild(ops);
+        favArea.appendChild(item);
+      });
+    }
+
+    /* ==================== 复制 ==================== */
+    async function copyText(text, btn){
+      const orig=btn.textContent;
+      let ok=false;
+      try{
+        if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(text); ok=true; }
+        else{ const ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); ok=document.execCommand("copy"); document.body.removeChild(ta); }
+      }catch(e){ ok=false; }
+      if(ok){ btn.textContent="✅ 已复制"; btn.classList.add("copied"); setTimeout(()=>{ btn.textContent=orig; btn.classList.remove("copied"); },1800); }
+      else{ btn.textContent="⚠️ 复制失败"; setTimeout(()=>{ btn.textContent=orig; },1800); }
+    }
+
+    /* ==================== 弹窗：人设 ==================== */
+    function openPersonaModal(persona){
+      const editing=!!persona;
+      const p=persona||{ name:"", desc:"", styles:["gentle"] };
+      const styleChecks=STYLE_DEFS.map(d=>`<label class="style-option"><input type="checkbox" name="mStyle" value="${d.key}" ${p.styles.includes(d.key)?"checked":""}/><div class="icon">${d.icon}</div><div class="name">${d.name}</div></label>`).join("");
+      modalBox.innerHTML=`
+        <h3>${editing?"编辑人设":"新建人设"}</h3>
+        <div class="field"><label>人设名称</label><input type="text" id="mName" value="${esc(p.name)}" placeholder="如：腼腆内向 / 干脆利落" /></div>
+        <div class="field"><label>一句话描述</label><input type="text" id="mDesc" value="${esc(p.desc)}" placeholder="这个人设说话是什么感觉" /></div>
+        <div class="field"><label>匹配的风格标签</label><div class="style-grid">${styleChecks}</div></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="mCancel">取消</button>
+          <button class="btn btn-primary" id="mSave">💾 保存</button>
+        </div>`;
+      modalOverlay.classList.add("show");
+      $("mCancel").onclick=closeModal;
+      $("mSave").onclick=()=>{
+        const name=$("mName").value.trim();
+        const desc=$("mDesc").value.trim();
+        const styles=[...document.querySelectorAll('input[name="mStyle"]:checked')].map(i=>i.value);
+        if(!name){ toast("请填写人设名称"); return; }
+        if(styles.length===0){ toast("至少勾选一个风格标签"); return; }
+        if(editing){ Object.assign(persona,{name,desc,styles}); }
+        else{ const np={ id:uid(), name, desc, styles }; personas.push(np); activePersonaId=np.id; }
+        const ok1=save("ht_personas",personas);
+        const ok2=save("ht_active_persona",activePersonaId);
+        setStyles(styles); renderPersonas(); closeModal(); regenerateIfDirty();
+        if(ok1&&ok2) toast("人设已保存");
+      };
+    }
+
+    /* ==================== 弹窗：场景 ==================== */
+    function openScenarioModal(scenario){
+      const editing=!!scenario;
+      const c=scenario||{ title:"", counterpart:"", background:"" };
+      modalBox.innerHTML=`
+        <h3>${editing?"编辑场景":"新增场景"}</h3>
+        <div class="field"><label>场景名称</label><input type="text" id="sTitle" value="${esc(c.title)}" placeholder="如：请教学长选课" /></div>
+        <div class="field"><label>对话对象</label><input type="text" id="sCounter" value="${esc(c.counterpart)}" placeholder="如：学长 / 同事 / 长辈 / 相亲对象" /></div>
+        <div class="field"><label>场景背景描述</label><textarea id="sBg" placeholder="当时是什么情况、你想达成什么目的……">${esc(c.background)}</textarea></div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="sCancel">取消</button>
+          <button class="btn btn-primary" id="sSave">💾 保存场景</button>
+        </div>`;
+      modalOverlay.classList.add("show");
+      $("sCancel").onclick=closeModal;
+      $("sSave").onclick=()=>{
+        const title=$("sTitle").value.trim();
+        const counterpart=$("sCounter").value.trim();
+        const background=$("sBg").value.trim();
+        if(!title){ toast("请填写场景名称"); return; }
+        if(editing){ Object.assign(scenario,{title,counterpart,background}); }
+        else{
+          const nc={ id:uid(), title, counterpart, background };
+          customScenarios.push(nc); scenarioOrder.push(nc.id);
+          activeSource="custom"; activeScenarioId=nc.id;
+        }
+        save("ht_custom_scenarios",customScenarios); save("ht_scenario_order",scenarioOrder);
+        renderScenarios(); closeModal(); regenerateIfDirty(); toast("场景已保存");
+      };
+    }
+    function closeModal(){ modalOverlay.classList.remove("show"); }
+    modalOverlay.addEventListener("click",(e)=>{ if(e.target===modalOverlay) closeModal(); });
+
+    /* ==================== 练习模式 ==================== */
+    function startPractice(){
+      const sc=resolveScenario();
+      if(!sc.label){ toast("先选择一个场景再练习"); return; }
+      let script=sc.practice||GENERIC_PRACTICE;
+      if(!sc.practice){ script={ opener:`（对象：${sc.counterpart||"对方"}）${sc.background||sc.label}`, rounds:GENERIC_PRACTICE.rounds }; }
+      practiceState={ script, round:0 };
+      practiceCard.classList.add("show");
+      dialogue.innerHTML=""; practiceFinish.style.display="none"; practiceOptions.innerHTML="";
+      addBubble("bot", sc.label, script.opener);
+      renderPracticeOptions();
+      practiceCard.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    }
+    function addBubble(who, whoLabel, text){
+      const b=document.createElement("div"); b.className=`bubble ${who}`;
+      b.innerHTML=`<div class="who">${esc(whoLabel)}</div><div>${esc(text)}</div>`;
+      dialogue.appendChild(b); dialogue.scrollTop=dialogue.scrollHeight;
+    }
+    function renderPracticeOptions(){
+      const round=practiceState.script.rounds[practiceState.round];
+      practiceOptions.innerHTML="";
+      if(!round){ finishPractice(); return; }
+      round.options.forEach(opt=>{
+        const btn=document.createElement("button"); btn.className="opt-btn"; btn.textContent=opt;
+        btn.addEventListener("click",()=>chooseOption(opt,round));
+        practiceOptions.appendChild(btn);
+      });
+    }
+    function chooseOption(opt, round){
+      [...practiceOptions.children].forEach(b=>b.disabled=true);
+      addBubble("me","我",opt);
+      setTimeout(()=>{
+        addBubble("bot","对方",round.reply);
+        practiceState.round+=1;
+        if(practiceState.round<practiceState.script.rounds.length) renderPracticeOptions();
+        else finishPractice();
+      },700);
+    }
+    function finishPractice(){ practiceOptions.innerHTML=""; practiceFinish.style.display="block"; }
+
+    /* ==================== 重置 ==================== */
+    function resetAll(){
+      activeSource="free"; activeScenarioId=null; freeInput.value="";
+      const p=getActivePersona(); setStyles(p.styles);
+      renderScenarios();
+      dirty=false;
+      resultArea.innerHTML='<div class="result-empty"><div class="big">💬</div><div>选择场景和风格后点击「生成话术」，这里会出现回复与风险提醒。</div></div>';
+      practiceCard.classList.remove("show"); practiceState=null;
+      freeInput.focus();
+    }
+
+    /* ==================== 事件绑定 ==================== */
+    $("generateBtn").addEventListener("click",generateReplies);
+    $("resetBtn").addEventListener("click",resetAll);
+    $("practiceBtn").addEventListener("click",startPractice);
+    $("practiceRestart").addEventListener("click",startPractice);
+    $("newPersonaBtn").addEventListener("click",()=>openPersonaModal(null));
+    $("editPersonaBtn").addEventListener("click",()=>openPersonaModal(getActivePersona()));
+    $("delPersonaBtn").addEventListener("click",()=>deletePersona(activePersonaId));
+    $("newScenarioBtn").addEventListener("click",()=>openScenarioModal(null));
+    freeInput.addEventListener("input",()=>{ activeSource="free"; activeScenarioId=null; renderScenarios(); regenerateIfDirty(); });
+    freeInput.addEventListener("keydown",(e)=>{ if((e.ctrlKey||e.metaKey)&&e.key==="Enter") generateReplies(); });
+
+    /* ==================== 初始化 ==================== */
+    // 优先读取本机人设；仅在本机没有任何人设数据（首次打开 / 存储被清空）时播种默认人设
+    if(personasKeyAbsent || !Array.isArray(personas) || personas.length===0) personas=DEFAULT_PERSONAS.map(p=>({...p}));
+    save("ht_personas",personas);
+    if(!personas.find(p=>p.id===activePersonaId)) activePersonaId=personas[0].id;
+    save("ht_active_persona",activePersonaId);
+    renderStyles(); renderPersonas(); renderScenarios(); renderFavs();
+    setStyles(getActivePersona().styles); updateCount();
+    // 本机存储不可用时给出提示，避免用户误以为保存成功
+    if(!storageAvailable()){
+      storageNote.style.display="block";
+      storageNote.textContent="⚠️ 当前浏览器禁用了本机存储（隐私模式 / 受限环境），本次修改只在当前页面有效，关闭后不会保留。";
+    }
+  </script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
